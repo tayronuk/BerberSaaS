@@ -1,0 +1,161 @@
+@{
+    Layout = null;
+    var dukkanAdi = ViewBag.BerberAdi as string ?? "MÜŞTERİ PANELİ";
+    var temaRengi = ViewBag.TemaRengi as string ?? "#d4af37";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş Yap - @dukkanAdi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --theme-accent: @temaRengi;
+        }
+
+        body {
+            background-color: #0a0a0c;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            background-image: radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.05), transparent 60%);
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.05) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: #ffffff !important;
+            border-radius: 15px;
+            padding: 15px;
+            font-weight: 500;
+        }
+
+            .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.6) !important;
+                opacity: 1 !important;
+            }
+
+            .form-control:focus {
+                border-color: var(--theme-accent) !important;
+                box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1) !important;
+            }
+
+        .btn-premium {
+            background: var(--theme-accent);
+            color: #000;
+            font-weight: 800;
+            border-radius: 15px;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+            .btn-premium:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+            }
+
+        .toggle-link {
+            color: var(--theme-accent);
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+            .toggle-link:hover {
+                color: #fff;
+                text-decoration: underline;
+            }
+
+        .letter-spacing-xl {
+            letter-spacing: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card text-center">
+        <a href="/Home/Index" style="text-decoration: none;">
+            <h2 class="fw-bold mb-4" style="color: var(--theme-accent); letter-spacing: 1px; text-transform: uppercase;">@dukkanAdi</h2>
+        </a>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger py-2 small mb-4" style="background: rgba(220,53,69,0.1); border: 1px solid #dc3545; color: #ff6b6b; border-radius: 10px;">@TempData["Error"]</div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success py-2 small mb-4" style="background: rgba(45, 224, 91, 0.1); border: 1px solid #2de05b; color: #2de05b; border-radius: 10px;">@TempData["Success"]</div>
+        }
+
+            <div id="loginForm">
+                <h5 class="mb-4 fw-bold text-white-50">Giriş Yap</h5>
+                <form asp-action="Login" method="post">
+                    <div class="mb-3 text-start">
+                        <input type="text" name="telefon" class="form-control" placeholder="Telefon Numaranız" maxlength="11" required />
+                    </div>
+                    <div class="mb-4 text-start">
+                        <input type="password" name="sifre" class="form-control" placeholder="Şifreniz" required />
+                    </div>
+                    <button type="submit" class="btn-premium mb-4">GİRİŞ YAP</button>
+                </form>
+                <p class="small mb-0 text-white-50">Hesabın yok mu? <span class="toggle-link fw-bold" onclick="toggleForms()">Hemen Kayıt Ol</span></p>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h5 class="mb-4 fw-bold text-white-50">Kayıt Ol</h5>
+                <form asp-action="Register" method="post">
+                    <div class="mb-3 text-start">
+                        <input type="text" name="adSoyad" class="form-control" placeholder="Adınız Soyadınız" required />
+                    </div>
+                    <div class="mb-3 text-start">
+                        <input type="text" name="telefon" class="form-control" placeholder="Telefon Numaranız (Örn: 05551234567)" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required />
+                    </div>
+                    <div class="mb-3 text-start">
+                        <input type="email" name="eposta" class="form-control" placeholder="E-Posta Adresiniz" required />
+                    </div>
+                    <div class="mb-4 text-start">
+                        <input type="password" name="sifre" class="form-control" placeholder="Şifreniz" required />
+                    </div>
+                    <button type="submit" class="btn-premium mb-4">KAYIT OL</button>
+                </form>
+                <p class="small mb-0 text-white-50">Zaten üye misin? <span class="toggle-link fw-bold" onclick="toggleForms()">Giriş Yap</span></p>
+            </div>
+    </div>
+
+    <script>
+        function toggleForms() {
+            var login = document.getElementById('loginForm');
+            var register = document.getElementById('registerForm');
+            if (login != null && register != null) {
+                if (login.style.display === 'none') {
+                    login.style.display = 'block';
+                    register.style.display = 'none';
+                } else {
+                    login.style.display = 'none';
+                    register.style.display = 'block';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

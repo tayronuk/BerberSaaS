@@ -1,0 +1,22 @@
+@model BerberSaaS.Models.Personel
+@{
+    Layout = "_AdminLayout"; ViewData["Title"] = "Personel Sil";
+}
+
+<div class="mb-4">
+    <a href="/Admin/Personeller" class="text-secondary-custom text-decoration-none small"><i class="fa-solid fa-arrow-left me-2"></i> LİSTEYE DÖN</a>
+</div>
+
+<div class="glass-card text-center col-md-6 mx-auto mt-5" style="border-color: rgba(255, 71, 87, 0.3);">
+    <i class="fa-solid fa-triangle-exclamation fa-4x text-danger mb-4"></i>
+    <h3 class="fw-bold text-danger">Dikkat!</h3>
+    <p class="text-secondary-custom fs-5"><strong class="text-white">@Model.AdSoyad</strong> adlı personeli silmek üzeresiniz. Bu işlem geri alınamaz!</p>
+
+    <form asp-action="Delete" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="/Admin/Personeller" class="btn btn-outline-light px-4 rounded-pill">Vazgeç</a>
+            <button type="submit" class="btn btn-danger px-4 rounded-pill fw-bold">Evet, Sil</button>
+        </div>
+    </form>
+</div>

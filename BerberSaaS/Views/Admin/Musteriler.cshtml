@@ -1,0 +1,85 @@
+@model IEnumerable<BerberSaaS.Models.Musteri>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Müşteri Portföyü";
+    int baraj = ViewBag.Baraj ?? 10;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h1 class="fw-bold mb-1 text-white" style="letter-spacing: -1.5px; font-size: 2.5rem;">Müşteri Portföyü</h1>
+        <p class="text-light mb-0" style="font-size: 1.1rem; opacity: 0.8;">Kayıtlı müşterileriniz ve sadakat puanları.</p>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success border-0 shadow-sm mb-4" style="background: rgba(45, 224, 91, 0.1); color: #2de05b; border-radius: 15px;">
+        <i class="fa-solid fa-check-circle me-2"></i> @TempData["Success"]
+    </div>
+}
+
+<div class="glass-card p-0 overflow-hidden" style="border-radius: 25px; border: 1px solid var(--border);">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--theme-accent);">
+                    <th class="ps-4 py-4 text-accent" style="font-weight: 800; letter-spacing: 1px;">MÜŞTERİ ADI</th>
+                    <th class="py-4 text-accent" style="font-weight: 800; letter-spacing: 1px;">TELEFON</th>
+                    <th class="py-4 text-center text-accent" style="font-weight: 800; letter-spacing: 1px;">TOPLAM ZİYARET</th>
+                    <th class="py-4 text-center text-accent" style="font-weight: 800; letter-spacing: 1px;">MEVCUT PUAN</th>
+                    <th class="pe-4 py-4 text-end text-accent" style="font-weight: 800; letter-spacing: 1px;">İŞLEM</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var m in Model)
+                    {
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td class="ps-4 py-4 fw-bold text-white" style="font-size: 1.1rem;">@m.AdSoyad</td>
+                            <td class="py-4 text-light" style="opacity: 0.9;">@m.Telefon</td>
+
+                            <td class="py-4 text-center">
+                                <span class="fw-bold text-white" style="font-size: 1.2rem;">@(m.Randevular != null ? m.Randevular.Count(r => r.Durum == "Tamamlandı") : 0)</span>
+                            </td>
+
+                            <td class="py-4 text-center">
+                                @if (m.ToplamPuan >= baraj)
+                                {
+                                    <span class="badge bg-success p-2 text-dark" style="font-size: 1rem; box-shadow: 0 0 15px rgba(45, 224, 91, 0.4);"><i class="fa-solid fa-crown me-1"></i> @m.ToplamPuan / @baraj</span>
+                                }
+                                else
+                                {
+                                    <span class="badge p-2 text-accent" style="background: transparent; border: 1px solid var(--theme-accent); font-size: 1rem;">@m.ToplamPuan / @baraj</span>
+                                }
+                            </td>
+
+                            <td class="pe-4 py-4 text-end">
+                                <div class="d-flex gap-2 justify-content-end align-items-center">
+                                    @if (m.ToplamPuan >= baraj)
+                                    {
+                                        <form asp-action="PuanKullan" asp-route-id="@m.Id" method="post" onsubmit="return confirm('Bu müşteriden @baraj puan düşülecek. Onaylıyor musunuz?');">
+                                            <button type="submit" class="btn btn-sm px-3 fw-bold shadow-sm" style="background: #2de05b; color: #000; border-radius: 8px; border: none;">PUAN KULLAN (-@baraj)</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-light small fw-bold me-2" style="opacity: 0.7;">Puan Yetersiz</span>
+                                    }
+                                    <form asp-action="MusteriSil" asp-route-id="@m.Id" method="post" onsubmit="return confirm('DİKKAT: Müşteri silinecek. Emin misiniz?');">
+                                        <button type="submit" class="btn btn-sm px-2" style="background: transparent; color: #ff4757; border: 1px solid rgba(255, 71, 87, 0.3); border-radius: 8px;"><i class="fa-solid fa-trash-can"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5" class="text-center py-5 text-light" style="opacity: 0.7;">Sistemde henüz kayıtlı müşteri bulunmuyor.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

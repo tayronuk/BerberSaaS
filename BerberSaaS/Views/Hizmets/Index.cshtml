@@ -1,0 +1,68 @@
+@model IEnumerable<BerberSaaS.Models.Hizmet>
+
+@{
+    ViewData["Title"] = "Hizmet ve Fiyat Listesi";
+}
+
+<div class="container-fluid py-4">
+    <div class="card bg-dark text-white border-0 shadow-lg" style="border-radius: 15px; background: rgba(11, 19, 43, 0.6) !important; backdrop-filter: blur(10px);">
+        <div class="card-header border-0 bg-transparent py-4 px-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1 fw-bold text-white">Hizmet Tanımlamaları</h2>
+                    <p class="text-info mb-0 small">Berberlere özel sunulan hizmetler ve fiyatlandırma politikası.</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary px-4 py-2" style="background: linear-gradient(90deg, #1181c9, #38b6ff); border: none; border-radius: 10px; font-weight: 600;">
+                    <i class="fa-solid fa-tag me-2"></i> Yeni Hizmet Ekle
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0" style="background: transparent !important;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(56, 182, 255, 0.2);">
+                            <th class="ps-4 py-3">Hizmet Adı</th>
+                            <th class="py-3">Hizmet Veren Şube</th>
+                            <th class="py-3">Ücretlendirme</th>
+                            <th class="text-end pe-4 py-3">Yönetim</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s;">
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center py-2">
+                                        <div class="avatar me-3" style="width: 35px; height: 35px; background: rgba(56, 182, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #38b6ff;">
+                                            <i class="fa-solid fa-hand-sparkles"></i>
+                                        </div>
+                                        <span class="fw-bold text-white">@Html.DisplayFor(modelItem => item.HizmetAdi)</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-info"><i class="fa-solid fa-shop me-1 small"></i> @Html.DisplayFor(modelItem => item.Berber.BerberAdi)</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2">
+                                        @item.Fiyat.ToString("C2")
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info border-0 me-1">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger border-0">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+@{
+    var dukkan = ViewBag.Berber as BerberSaaS.Models.Berber;
+    var dukkanAdi = dukkan?.BerberAdi ?? "YÖNETİM";
+    var temaRengi = dukkan?.TemaRengi ?? "#d4af37";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @dukkanAdi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --theme-accent: @temaRengi;
+        }
+
+        body {
+            background-color: #0a0a0c;
+            color: #fff;
+        }
+
+        .text-accent {
+            color: var(--theme-accent) !important;
+        }
+
+        .btn-premium, .btn-premium:hover {
+            background: var(--theme-accent);
+            color: #000;
+            font-weight: 800;
+            border-radius: 50px;
+        }
+
+        .glass-card-public {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 40px;
+            backdrop-filter: blur(15px);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.5);
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="container d-flex flex-wrap justify-content-center gap-4 py-4">
+        <a class="text-accent fw-bold text-decoration-none" href="/">@dukkanAdi</a>
+        <a class="text-white-50 text-decoration-none" href="/Home/Hizmetler">Hizmetler</a>
+        <a class="text-white-50 text-decoration-none" href="/Home/Kadromuz">Kadromuz</a>
+        <a class="text-white-50 text-decoration-none" href="/Home/Hakkimizda">Hakkımızda</a>
+        <a class="text-white-50 text-decoration-none" href="/Home/Iletisim">İletişim</a>
+        <a class="text-white-50 text-decoration-none" href="/Musteri/Auth">Hesabım</a>
+    </nav>
+    <main>@RenderBody()</main>
+    <footer class="text-center">
+        <div class="container">
+            <small class="text-white-50">
+                &copy; @DateTime.Now.Year @dukkanAdi. Tüm hakları saklıdır. <br>
+                <span style="opacity: 0.3; font-size: 0.65rem; letter-spacing: 2px; font-weight: 700;">BERBERSAAS</span>
+            </small>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

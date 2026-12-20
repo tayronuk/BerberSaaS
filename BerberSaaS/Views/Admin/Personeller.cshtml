@@ -1,0 +1,42 @@
+@model IEnumerable<BerberSaaS.Models.Personel>
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Personel Kadrosu</h2>
+    <a href="/Personels/Create" class="btn btn-warning rounded-pill px-4 fw-bold">Yeni Personel</a>
+</div>
+
+<div class="row g-4">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-3">
+            <div class="glass-card text-center shadow-sm">
+                <div class="mb-3">
+                    @if (!string.IsNullOrEmpty(p.FotografUrl))
+                    {
+                        <img src="@p.FotografUrl" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--theme-accent);">
+                    }
+                    else
+                    {
+                        <div class="mx-auto d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; border-radius: 50%; background: transparent; border: 2px solid var(--theme-accent);">
+                            <i class="fa-solid fa-user-tie fa-2x text-accent"></i>
+                        </div>
+                    }
+                </div>
+                <h5 class="fw-bold mb-1">@p.AdSoyad</h5>
+                <p class="text-secondary-custom small mb-3">@(p.Uzmanlik ?? "Stilist")</p>
+
+                <div class="d-flex gap-2 justify-content-center mt-3">
+                    <a href="/Personels/Edit/@p.Id" class="btn btn-sm btn-outline-primary rounded-circle btn-edit-custom">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <a href="/Personels/Delete/@p.Id" class="btn btn-sm btn-outline-danger rounded-circle">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

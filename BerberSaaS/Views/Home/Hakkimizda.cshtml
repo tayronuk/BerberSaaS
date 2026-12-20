@@ -1,0 +1,138 @@
+@model BerberSaaS.Models.Berber
+@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "Hakkımızda";
+    var dukkanAdi = Model?.BerberAdi ?? "STÜDYOMUZ";
+
+    var defaultBaslik = "Gelenek, Vizyon ve Zanaat";
+    var defaultMetin = $@"Erkek bakımı bizim için sıradan bir işlem değil, incelikle işlenmesi gereken bir sanat formudur. {dukkanAdi} olarak, klasik berberlik mirasını modern dünyanın lüks beklentileriyle harmanlayarak eşsiz bir deneyim yaratıyoruz.<br><br>Salonumuza adım attığınız an, dış dünyanın karmaşasını geride bırakırsınız. Amacımız yalnızca görünümünüzü mükemmelleştirmek değil; size kendinizi ayrıcalıklı hissettirecek, dinlenip yenilenebileceğiniz özel bir alan sunmaktır. Kusursuz makas darbelerinden premium bakım ürünlerine kadar her detay, sizin kişisel imzanızı en iyi şekilde yansıtmak için ustalıkla tasarlanmıştır.";
+
+    var hakkimizdaBaslik = string.IsNullOrEmpty(Model?.HomePageAboutTitle) ? defaultBaslik : Model.HomePageAboutTitle;
+    var hakkimizdaMetni = string.IsNullOrEmpty(Model?.HomePageAboutText) ? defaultMetin : Model.HomePageAboutText.Replace("\n", "<br>");
+}
+
+<style>
+    .about-hero {
+        padding: 140px 0 80px 0;
+        position: relative;
+    }
+
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--theme-accent);
+            border-radius: 5px;
+        }
+
+    .about-content-box {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 30px;
+        padding: 80px 60px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quote-icon {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        font-size: 10rem;
+        color: rgba(255,255,255,0.02);
+        z-index: 0;
+        transform: rotate(-10deg);
+    }
+
+    .about-text {
+        position: relative;
+        z-index: 1;
+        font-size: 1.15rem;
+        line-height: 2.2;
+        color: rgba(255,255,255,0.8);
+        font-weight: 400;
+        text-align: justify;
+    }
+
+    .value-card {
+        padding: 50px 30px;
+        border-radius: 20px;
+        background: rgba(0,0,0,0.4);
+        border: 1px solid rgba(255,255,255,0.03);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        height: 100%;
+        text-align: center;
+    }
+
+        .value-card:hover {
+            border-color: var(--theme-accent);
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.04);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+    .value-icon {
+        font-size: 2.5rem;
+        color: var(--theme-accent);
+        margin-bottom: 25px;
+        transition: transform 0.4s ease;
+    }
+
+    .value-card:hover .value-icon {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 10px var(--theme-accent));
+    }
+</style>
+
+<div class="container about-hero text-center">
+    <span class="text-accent fw-bold text-uppercase" style="letter-spacing: 6px; font-size: 0.85rem;">@dukkanAdi HİKAYESİ</span>
+    <h1 class="fw-bold text-white mt-4 mb-0" style="font-size: 3.5rem; letter-spacing: -1.5px;">@hakkimizdaBaslik</h1>
+</div>
+
+<div class="container mb-5 pb-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="about-content-box mb-5">
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+                <div class="row">
+                    <div class="col-12">
+                        <p class="about-text m-0">
+                            @Html.Raw(hakkimizdaMetni)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="fa-solid fa-scissors value-icon"></i>
+                        <h4 class="text-white fw-bold mb-3" style="letter-spacing: 1px;">Zanaat</h4>
+                        <p class="text-white-50 small mb-0" style="line-height: 1.8;">Klasik teknikleri modern trendlerle birleştirerek saç ve sakal tasarımında her detayı incelikle işliyoruz.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="fa-solid fa-crown value-icon"></i>
+                        <h4 class="text-white fw-bold mb-3" style="letter-spacing: 1px;">Prestij</h4>
+                        <p class="text-white-50 small mb-0" style="line-height: 1.8;">Sadece bir hizmet değil; koltuğumuza oturduğunuz an kendinizi ayrıcalıklı hissedeceğiniz elit bir atmosfer sunuyoruz.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="fa-solid fa-gem value-icon"></i>
+                        <h4 class="text-white fw-bold mb-3" style="letter-spacing: 1px;">Kalite</h4>
+                        <p class="text-white-50 small mb-0" style="line-height: 1.8;">Kusursuz sonuçlar ve cilt sağlığınız için yalnızca dünya çapında kanıtlanmış premium markaları tercih ediyoruz.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

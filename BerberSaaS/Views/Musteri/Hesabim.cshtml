@@ -1,0 +1,278 @@
+@model BerberSaaS.Models.Musteri
+@{
+    Layout = null;
+    int baraj = Model?.Berber?.BedavaKesimPuanBaraji ?? 10;
+    int kalanPuan = baraj - (Model?.ToplamPuan ?? 0);
+    if (kalanPuan < 0) kalanPuan = 0;
+
+    var sonTamamlanan = Model?.Randevular?.FirstOrDefault(r => r.Durum == "Tamamlandı" && r.VerilenPuan == null);
+
+    var temaRengi = Model?.Berber?.TemaRengi ?? "#d4af37";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>VIP Portal - @(Model?.Berber?.BerberAdi ?? "Dükkan")</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --theme-accent: @temaRengi;
+        }
+
+        body {
+            background-color: #0a0a0c;
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .navbar-custom {
+            background: rgba(10, 10, 12, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .gold-text {
+            color: var(--theme-accent) !important;
+        }
+
+        .golden-ticket {
+            background: linear-gradient(135deg, var(--theme-accent), #fff, var(--theme-accent));
+            color: #000;
+            border-radius: 15px;
+            padding: 15px;
+            font-weight: 900;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            animation: pulseTicket 2s infinite;
+        }
+
+        @@keyframes pulseTicket {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            }
+
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .rating-star {
+            color: var(--theme-accent);
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+            .rating-star:hover {
+                transform: scale(1.2) !important;
+            }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-custom py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand text-white fw-bold" href="/Home/Index" style="letter-spacing: 1px;">
+                <span class="gold-text">@(Model?.Berber?.BerberAdi ?? "YÖNETİM")</span> PORTAL
+            </a>
+            <a href="/Musteri/Logout" class="btn btn-outline-danger border-0 rounded-pill px-4 fw-bold">
+                <i class="fa-solid fa-power-off me-2"></i> Çıkış Yap
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success text-center mb-5 border-0 shadow-sm" style="background: rgba(45, 224, 91, 0.1); color: #2de05b; border-radius: 15px; font-weight: bold;">
+                <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            </div>
+        }
+
+        <div class="row mb-5 g-4">
+            <div class="col-md-8">
+                <div class="glass-card h-100 d-flex flex-column justify-content-center">
+                    <h2 class="fw-bold mb-2">Hoş geldin, <span class="gold-text">@Model?.AdSoyad</span></h2>
+                    <p class="text-white-50 mb-0">@(Model?.Berber?.BerberAdi ?? "Dükkan") sadakat programına dahilsiniz. Tüm geçmiş işlemlerinizi ve yaklaşan randevularınızı buradan takip edebilirsiniz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card h-100 text-center" style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0)); border-color: var(--theme-accent);">
+                    <i class="fa-solid fa-crown fa-3x gold-text mb-3"></i>
+                    <h1 class="fw-bold m-0" style="font-size: 3rem;">@(Model?.ToplamPuan ?? 0)<span style="font-size: 1.5rem; color: #b0b8c1;">/@baraj</span></h1>
+                    <p class="gold-text fw-bold mb-2" style="letter-spacing: 2px;">SADAKAT PUANI</p>
+
+                    @if ((Model?.ToplamPuan ?? 0) >= baraj)
+                    {
+                        <div class="golden-ticket mt-3">
+                            <i class="fa-solid fa-ticket fa-lg me-2"></i> KESİM BİLETİN HAZIR!
+                            <div class="small text-dark mt-1" style="font-weight: 700;">Bu ekranı kasada gösterin.</div>
+                        </div>
+                    }
+                    else
+                    {
+                        <small class="text-white-50">Bedava işleme son <b class="text-white">@kalanPuan</b> puan kaldı!</small>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <h4 class="fw-bold mb-4"><i class="fa-solid fa-clock-rotate-left gold-text me-2"></i> Randevu Geçmişim</h4>
+        <div class="mb-4"><a href="/Home/Randevu" class="btn fw-bold rounded-pill px-4" style="background: var(--theme-accent); color: #000;">YENİ RANDEVU AL</a></div>
+        <div class="glass-card p-0 overflow-hidden">
+            <table class="table table-dark table-hover mb-0" style="background: transparent;">
+                <thead>
+                    <tr style="border-bottom: 2px solid rgba(255,255,255,0.05);">
+                        <th class="py-3 ps-4">Tarih / Saat</th>
+                        <th class="py-3">Hizmet</th>
+                        <th class="py-3">Kazanım</th>
+                        <th class="py-3 text-end pe-4">Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.Randevular != null && Model.Randevular.Any())
+                    {
+                        @foreach (var r in Model.Randevular)
+                        {
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td class="py-3 ps-4 fw-bold">@r.RandevuTarihi.ToString("dd.MM.yyyy") <span class="text-white-50 ms-2">@r.RandevuSaati</span></td>
+                                <td class="py-3">
+                                    @r.Hizmet?.HizmetAdi <br>
+                                    <small class="text-white-50"><i class="fa-solid fa-user-tie gold-text me-1"></i>@r.Personel?.AdSoyad</small>
+                                </td>
+                                <td class="py-3">
+                                    @if (r.Durum == "Tamamlandı")
+                                    {
+                                        <span class="gold-text fw-bold"><i class="fa-solid fa-plus me-1"></i>@(Model?.Berber?.PuanKazanimi ?? 1) Puan</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-white-50">-</span>
+                                    }
+                                </td>
+                                <td class="py-3 text-end pe-4">
+                                    @if (r.Durum == "Tamamlandı")
+                                    {
+                                        <span class="badge bg-success">TAMAMLANDI</span>
+                                    }
+                                    else if (r.Durum == "Onaylandı" || r.Durum == "Beklemede")
+                                    {
+                                        <span class="badge bg-warning text-dark">YAKLAŞIYOR</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">İPTAL</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-white-50">Henüz hiç randevunuz bulunmuyor.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @if (sonTamamlanan != null)
+    {
+        <div class="modal fade" id="ratingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="background: #111113; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);">
+                    <div class="modal-body text-center p-5">
+                        <div style="width: 70px; height: 70px; background: rgba(255, 255, 255, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fa-solid fa-award fa-2x gold-text"></i>
+                        </div>
+                        <h3 class="fw-bold gold-text mb-3">Tıraşınız Nasıldı?</h3>
+                        <p class="text-white-50 mb-4" style="font-size: 1.1rem;">Son işleminizde <b class="text-white">@sonTamamlanan.Personel?.AdSoyad</b> size hizmet verdi. Memnuniyetinizi puanlayarak bize destek olun!</p>
+
+                        <form asp-controller="Home" asp-action="PersonelPuanla" method="post" id="ratingForm">
+                            <input type="hidden" name="randevuId" value="@sonTamamlanan.Id" />
+                            <input type="hidden" name="puan" id="puanInput" value="5" />
+
+                            <div class="d-flex justify-content-center gap-3 mb-5" id="starContainer">
+                                <i class="fa-solid fa-star fa-3x rating-star" data-val="1"></i>
+                                <i class="fa-solid fa-star fa-3x rating-star" data-val="2"></i>
+                                <i class="fa-solid fa-star fa-3x rating-star" data-val="3"></i>
+                                <i class="fa-solid fa-star fa-3x rating-star" data-val="4"></i>
+                                <i class="fa-solid fa-star fa-3x rating-star" data-val="5"></i>
+                            </div>
+
+                            <button type="button" onclick="submitRating(@sonTamamlanan.Id)" class="btn w-100 fw-bold py-3 rounded-pill shadow-sm" style="background: var(--theme-accent); color: #000; letter-spacing: 1.5px; font-size: 1.1rem; transition: 0.3s;">
+                                PUANLA VE GÖNDER
+                            </button>
+                            <button type="button" class="btn btn-link text-white-50 mt-3 text-decoration-none" data-bs-dismiss="modal" onclick="dismissRating(@sonTamamlanan.Id)">
+                                Değerlendirmek İstemiyorum
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var isRatedOrDismissed = localStorage.getItem('rated_@sonTamamlanan.Id');
+                if (!isRatedOrDismissed) {
+                    var ratingModal = new bootstrap.Modal(document.getElementById('ratingModal'));
+                    ratingModal.show();
+                }
+
+                const stars = document.querySelectorAll('.rating-star');
+                const puanInput = document.getElementById('puanInput');
+                const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--theme-accent').trim();
+
+                stars.forEach(star => {
+                    star.addEventListener('click', function() {
+                        let val = parseInt(this.getAttribute('data-val'));
+                        puanInput.value = val;
+
+                        stars.forEach(s => {
+                            let sVal = parseInt(s.getAttribute('data-val'));
+                            if(sVal <= val) {
+                                s.style.color = themeAccent;
+                                s.style.transform = 'scale(1.1)';
+                            } else {
+                                s.style.color = 'rgba(255, 255, 255, 0.1)';
+                                s.style.transform = 'scale(1)';
+                            }
+                        });
+                    });
+                });
+            });
+
+            function submitRating(id) {
+                localStorage.setItem('rated_' + id, 'true');
+                document.getElementById('ratingForm').submit();
+            }
+
+            function dismissRating(id) {
+                localStorage.setItem('rated_' + id, 'true');
+            }
+        </script>
+    }
+</body>
+</html>

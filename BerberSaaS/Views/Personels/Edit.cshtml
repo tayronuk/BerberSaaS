@@ -1,0 +1,32 @@
+@model BerberSaaS.Models.Personel
+@{
+    Layout = "_AdminLayout"; ViewData["Title"] = "Personel Düzenle";
+}
+
+<div class="mb-4">
+    <a href="/Admin/Personeller" class="text-secondary-custom text-decoration-none small"><i class="fa-solid fa-arrow-left me-2"></i> LİSTEYE DÖN</a>
+    <h2 class="fw-bold mt-3">Personel Düzenle</h2>
+</div>
+
+<div class="glass-card col-md-6">
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="BerberId" />
+        <input type="hidden" asp-for="FotografUrl" />
+
+        <div class="mb-4">
+            <label class="form-label text-secondary-custom small fw-bold">AD SOYAD</label>
+            <input asp-for="AdSoyad" class="form-control py-2" oninput="this.value = this.value.replace(/[0-9]/g, '')" required />
+        </div>
+        <div class="mb-4">
+            <label class="form-label text-secondary-custom small fw-bold">UZMANLIK</label>
+            <input asp-for="Uzmanlik" class="form-control py-2" required />
+        </div>
+        <div class="mb-4">
+            <label class="form-label text-secondary-custom small fw-bold">YENİ FOTOĞRAF (İsteğe Bağlı)</label>
+            <input type="file" name="Fotograf" class="form-control" accept="image/*" />
+        </div>
+        <button type="submit" class="btn btn-warning w-100 fw-bold py-3 rounded-pill">DEĞİŞİKLİKLERİ KAYDET</button>
+    </form>
+</div>

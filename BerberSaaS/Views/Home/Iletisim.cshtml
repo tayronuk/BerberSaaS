@@ -1,0 +1,80 @@
+@{
+    Layout = "_SiteLayout";
+    var dukkan = ViewBag.Berber as BerberSaaS.Models.Berber;
+    ViewData["Title"] = "İletişim";
+}
+
+<style>
+    .contact-card {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        transition: 0.4s;
+        height: 100%;
+        display: block;
+        text-decoration: none;
+    }
+
+        .contact-card:hover {
+            border-color: var(--theme-accent);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.05);
+        }
+
+    .contact-icon {
+        color: var(--theme-accent);
+        transition: 0.4s;
+    }
+
+    .map-container {
+        border-radius: 30px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.05);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        margin-top: 50px;
+    }
+
+        .map-container iframe {
+            filter: grayscale(100%) invert(90%) contrast(1.2);
+            width: 100% !important;
+            height: 450px !important;
+            border: none;
+        }
+</style>
+
+<div class="container py-5 text-center" style="margin-top: 50px;">
+    <h1 class="fw-bold text-white mb-5">Bize Ulaşın</h1>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="contact-card">
+                <i class="fa-solid fa-location-dot fa-3x contact-icon mb-4"></i>
+                <h4 class="text-white fw-bold">Adres</h4>
+                <p class="text-white-50">@(dukkan?.Adres ?? "Adres girilmedi.")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <a href="tel:@dukkan?.IletisimTelefon" class="contact-card">
+                <i class="fa-solid fa-phone fa-3x contact-icon mb-4"></i>
+                <h4 class="text-white fw-bold">Telefon</h4>
+                <p class="text-white-50">@(dukkan?.IletisimTelefon ?? "Telefon girilmedi.")</p>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="mailto:@dukkan?.IletisimEposta" class="contact-card">
+                <i class="fa-solid fa-envelope fa-3x contact-icon mb-4"></i>
+                <h4 class="text-white fw-bold">E-Posta</h4>
+                <p class="text-white-50">@(dukkan?.IletisimEposta ?? "E-Posta girilmedi.")</p>
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(dukkan?.HaritaKodu))
+    {
+        <div class="map-container">
+            @Html.Raw(dukkan.HaritaKodu)
+        </div>
+    }
+</div>

@@ -1,0 +1,63 @@
+@model BerberSaaS.Models.Randevu
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yeni Kayıt Ekle";
+}
+
+<div class="mb-5">
+    <h1 class="fw-bold mb-1" style="letter-spacing: -1.5px; font-size: 2.5rem;">Manuel Kayıt Oluştur</h1>
+    <p class="text-secondary-custom">Müşterileriniz için sistem üzerinden hızlıca randevu ekleyin.</p>
+</div>
+
+<div class="glass-card" style="max-width: 800px;">
+    <form asp-action="RandevuEkle" method="post">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">MÜŞTERİ ADI SOYADI</label>
+                <input type="text" name="musteriAdSoyad" class="form-control py-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="Örn: Ahmet Yılmaz" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">TELEFON NUMARASI</label>
+                <input type="text" name="musteriTelefon" class="form-control py-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="Örn: 05551234567" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">HİZMET SEÇİMİ</label>
+                <select name="hizmetId" class="form-select py-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" asp-items="ViewBag.Hizmetler" required>
+                    <option value="">-- Hizmet Seçin --</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">PERSONEL SEÇİMİ</label>
+                <select name="personelId" class="form-select py-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" asp-items="ViewBag.Personeller" required>
+                    <option value="">-- Personel Seçin --</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">TARİH</label>
+                <input type="date" name="randevuTarihi" class="form-control py-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; color-scheme: dark;" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">SAAT</label>
+                <select name="randevuSaati" class="form-select py-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" required>
+                    <option value="">-- Saat Seçin --</option>
+                    @foreach (var saat in (List<string>)ViewBag.Saatler)
+                    {
+                        <option value="@saat">@saat</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 mt-5">
+                <button type="submit" class="btn btn-warning w-100 py-3 fw-bold rounded-pill shadow-lg">
+                    <i class="fa-solid fa-calendar-plus me-2"></i> YENİ KAYIT OLUŞTUR
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

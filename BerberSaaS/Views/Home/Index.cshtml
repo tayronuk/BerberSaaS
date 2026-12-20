@@ -1,0 +1,93 @@
+@{
+    Layout = "_SiteLayout";
+    var dukkan = ViewBag.Berber as BerberSaaS.Models.Berber;
+    ViewData["Title"] = "Ana Sayfa";
+    var galeri = new List<string?>();
+    if (!string.IsNullOrEmpty(dukkan?.GaleriGorsel1Url)) galeri.Add(dukkan.GaleriGorsel1Url);
+    if (!string.IsNullOrEmpty(dukkan?.GaleriGorsel2Url)) galeri.Add(dukkan.GaleriGorsel2Url);
+    if (!string.IsNullOrEmpty(dukkan?.GaleriGorsel3Url)) galeri.Add(dukkan.GaleriGorsel3Url);
+    if (!string.IsNullOrEmpty(dukkan?.GaleriGorsel4Url)) galeri.Add(dukkan.GaleriGorsel4Url);
+    if (!string.IsNullOrEmpty(dukkan?.GaleriGorsel5Url)) galeri.Add(dukkan.GaleriGorsel5Url);
+    if (!string.IsNullOrEmpty(dukkan?.GaleriGorsel6Url)) galeri.Add(dukkan.GaleriGorsel6Url);
+}
+
+<style>
+    .animate-fade-up {
+        animation: fadeInUp 1s forwards;
+        opacity: 0;
+    }
+
+    @@keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 8vw, 6rem);
+        letter-spacing: 5px;
+        line-height: 1.1;
+    }
+
+    .hero-highlight {
+        color: var(--theme-accent);
+        text-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    .gallery-item {
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        cursor: zoom-in;
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: 0.4s;
+        background: #111;
+    }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--theme-accent);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+</style>
+
+<div class="container text-center" style="padding: 120px 0 80px 0;">
+    <h1 class="fw-bold text-white mb-2 hero-title animate-fade-up">@dukkan?.HomePageHeroTitle</h1>
+    <h1 class="fw-bold hero-highlight mb-4 animate-fade-up" style="animation-delay:0.2s;">@dukkan?.HomePageHeroTitleHighlight</h1>
+    <p class="text-white-50 mx-auto mb-5 animate-fade-up" style="max-width: 600px; font-size: 1.1rem; animation-delay:0.4s;">@dukkan?.HomePageHeroDescription</p>
+    <div class="animate-fade-up" style="animation-delay:0.6s;">
+        <a href="/Home/Randevu" class="btn btn-premium px-5 py-3 fs-5">RANDEVU AL</a>
+    </div>
+</div>
+
+@if (galeri.Any())
+{
+    <div class="container mb-5 pb-5">
+        <h3 class="text-white text-center fw-bold mb-5" style="letter-spacing: 2px;">Vitrin Galerisi</h3>
+        <div class="row g-4 justify-content-center">
+            @foreach (var imgUrl in galeri)
+            {
+                <div class="col-lg-4 col-md-6 col-sm-6"><div class="gallery-item" onclick="openModal('@imgUrl')"><img src="@imgUrl"></div></div>
+            }
+        </div>
+    </div>
+}
+
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body text-center p-0"><img id="modalImage" src="" class="img-fluid rounded border shadow-lg" style="max-height: 90vh;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openModal(src) { document.getElementById('modalImage').src = src; new bootstrap.Modal(document.getElementById('imageModal')).show(); }
+</script>

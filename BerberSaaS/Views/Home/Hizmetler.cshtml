@@ -1,0 +1,104 @@
+@model IEnumerable<BerberSaaS.Models.Hizmet>
+@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "Fiyat Listesi";
+}
+
+<style>
+    .menu-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 100px 20px 80px 20px;
+    }
+
+    .menu-header-top {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .menu-item-row {
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 35px;
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        cursor: default;
+    }
+
+        .menu-item-row:hover {
+            transform: translateX(10px);
+        }
+
+    .menu-service-name {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #fff;
+        margin: 0;
+        padding-right: 15px;
+        letter-spacing: 1px;
+    }
+
+    .menu-leader {
+        flex: 1;
+        border-bottom: 2px dotted rgba(255, 255, 255, 0.15);
+        margin-bottom: 8px;
+    }
+
+    .menu-price-tag {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--theme-accent);
+        padding-left: 15px;
+        margin: 0;
+    }
+
+    .luxury-menu-card {
+        background: linear-gradient(145deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.4) 100%);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 40px;
+        padding: 70px 60px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        backdrop-filter: blur(20px);
+    }
+
+    @@media (max-width: 768px) {
+        .menu-service-name {
+            font-size: 1.1rem;
+        }
+
+        .menu-price-tag {
+            font-size: 1.3rem;
+        }
+
+        .luxury-menu-card {
+            padding: 40px 20px;
+            border-radius: 25px;
+        }
+    }
+</style>
+
+<div class="container menu-wrapper">
+    <div class="menu-header-top">
+        <span class="text-accent fw-bold text-uppercase" style="letter-spacing: 5px; font-size: 0.9rem;">HİZMETLERİMİZ</span>
+        <h1 class="fw-bold text-white mt-3" style="font-size: 3.5rem; letter-spacing: -1.5px;">FİYAT LİSTESİ</h1>
+    </div>
+
+    <div class="luxury-menu-card">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var h in Model.OrderByDescending(x => x.Fiyat))
+            {
+                <div class="menu-item-row">
+                    <h4 class="menu-service-name">@h.HizmetAdi</h4>
+                    <div class="menu-leader"></div>
+                    <h4 class="menu-price-tag">@h.Fiyat.ToString("C0")</h4>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-4">
+                <p class="text-white-50 fs-5 mb-0">Henüz hizmet ve fiyat bilgisi girilmemiş.</p>
+            </div>
+        }
+    </div>
+</div>

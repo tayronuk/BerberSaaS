@@ -1,0 +1,53 @@
+@model IEnumerable<BerberSaaS.Models.Hizmet>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Fiyat Yönetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h1 class="fw-bold mb-1 text-white" style="letter-spacing: -1.5px; font-size: 2.5rem;">Fiyat Listesi</h1>
+        <p class="text-secondary-custom mb-0">Dükkanınızdaki hizmetleri ve fiyatları yönetin.</p>
+    </div>
+    <a href="/Hizmets/Create" class="btn btn-warning rounded-pill px-4 fw-bold">
+        <i class="fa-solid fa-plus me-2"></i> YENİ HİZMET EKLE
+    </a>
+</div>
+
+<div class="glass-card p-0 overflow-hidden">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr style="background: rgba(255,255,255,0.02);">
+                <th class="ps-4 py-4 text-secondary-custom small fw-bold">HİZMET ADI</th>
+                <th class="py-4 text-secondary-custom small fw-bold">ÜCRET</th>
+                <th class="pe-4 py-4 text-end text-secondary-custom small fw-bold">İŞLEMLER</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model.OrderByDescending(x => x.Fiyat))
+                {
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                        <td class="ps-4 py-4"><span class="fw-bold text-white">@item.HizmetAdi</span></td>
+                        <td class="py-4">
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2">
+                                @item.Fiyat.ToString("C0")
+                            </span>
+                        </td>
+                        <td class="pe-4 py-4 text-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="/Hizmets/Edit/@item.Id" class="btn btn-sm btn-outline-info border-0"><i class="fa-solid fa-pen"></i></a>
+                                <a href="/Hizmets/Delete/@item.Id" class="btn btn-sm btn-outline-danger border-0"><i class="fa-solid fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="3" class="text-center py-5 text-white-50">Henüz hizmet eklenmemiş.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

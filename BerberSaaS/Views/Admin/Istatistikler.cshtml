@@ -1,0 +1,63 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Patron Ekranı";
+}
+
+<div class="mb-5">
+    <h1 class="fw-bold mb-1" style="letter-spacing: -1.5px; font-size: 2.5rem;">Patron Ekranı (Bu Ay)</h1>
+    <p class="text-secondary-custom">Dükkanın finansal ve performans raporları.</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="glass-card p-4 text-center" style="border: 2px solid var(--theme-accent);">
+            <i class="fa-solid fa-wallet fa-2x gold-text mb-3"></i>
+            <h5 class="text-white-50 small fw-bold">TOPLAM CİRO</h5>
+            <h2 class="fw-bold m-0 text-white">@ViewBag.ToplamKazanc.ToString("C0")</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-4 text-center">
+            <i class="fa-solid fa-scissors fa-2x gold-text mb-3"></i>
+            <h5 class="text-white-50 small fw-bold">TAMAMLANAN İŞLEM</h5>
+            <h2 class="fw-bold m-0 text-white">@ViewBag.OnayliRandevu</h2>
+        </div>
+    </div>
+    <div class="col-md-6">
+        @if (ViewBag.AyinElemani != null)
+        {
+            var kral = ViewBag.AyinElemani as BerberSaaS.Models.Personel;
+            <div class="glass-card p-4 d-flex align-items-center justify-content-between" style="background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent); border-color: var(--theme-accent);">
+                <div>
+                    <span class="badge text-dark mb-2" style="background-color: var(--theme-accent); font-weight: bold;">🏆 AYIN ELEMANI</span>
+                    <h3 class="fw-bold m-0 text-white mt-1">@kral.AdSoyad</h3>
+                    <p class="gold-text fw-bold m-0 mt-1"><i class="fa-solid fa-star me-1"></i> @kral.Puan.ToString("0.0") Puan</p>
+                </div>
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: url('@(string.IsNullOrEmpty(kral.FotografUrl) ? "/img/default.png" : kral.FotografUrl)') center/cover; border: 3px solid var(--theme-accent);"></div>
+            </div>
+        }
+    </div>
+</div>
+
+<h4 class="fw-bold mb-4 text-white"><i class="fa-solid fa-chart-pie gold-text me-2"></i>Personel Ciro Raporu</h4>
+<div class="glass-card p-0 overflow-hidden mb-5 border-0">
+    <table class="table table-dark table-hover mb-0" style="background: transparent;">
+        <thead style="background: rgba(255,255,255,0.05); border-bottom: 2px solid rgba(255,255,255,0.1);">
+            <tr>
+                <th class="py-3 ps-4 text-white-50 text-uppercase" style="letter-spacing: 1px;">Personel</th>
+                <th class="py-3 text-center text-white-50 text-uppercase" style="letter-spacing: 1px;">İşlem Sayısı</th>
+                <th class="py-3 text-end pe-4 text-white-50 text-uppercase" style="letter-spacing: 1px;">Kasa Katkısı</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in ViewBag.PersonelPerformans)
+            {
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <td class="py-3 ps-4 fw-bold text-white">@p.Personel</td>
+                    <td class="py-3 text-center text-white">@p.IslemSayisi</td>
+                    <td class="py-3 text-end pe-4 fw-bold gold-text">@p.Ciro.ToString("C0")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

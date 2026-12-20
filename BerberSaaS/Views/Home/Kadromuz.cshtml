@@ -1,0 +1,47 @@
+@model IEnumerable<BerberSaaS.Models.Personel>
+@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "Kadromuz";
+}
+
+<div class="container py-5">
+    <h2 class="section-title text-white">Kadromuz</h2>
+    <div class="row justify-content-center g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var p in Model)
+            {
+                <div class="col-md-4 col-lg-3">
+                    <div class="glass-card-public text-center p-4" style="transition: 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--theme-accent)';" onmouseout="this.style.transform='none'; this.style.borderColor='rgba(255,255,255,0.05)';">
+                        <div class="mx-auto mb-3" style="width: 120px; height: 120px; border-radius: 50%; padding: 5px; border: 2px dashed var(--theme-accent);">
+                            @if (!string.IsNullOrEmpty(p.FotografUrl))
+                            {
+                                <img src="@p.FotografUrl" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <div style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(45deg, #1a1a1a, #333); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--theme-accent);">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <h5 class="fw-bold text-white mb-1">@p.AdSoyad</h5>
+                        <p class="text-accent small fw-bold m-0 mb-3" style="letter-spacing: 2px;">@(string.IsNullOrEmpty(p.Uzmanlik) ? "STİLİST" : p.Uzmanlik.ToUpper())</p>
+
+                        <div class="d-flex justify-content-center align-items-center gap-1 p-2" style="background: rgba(255,255,255,0.03); border-radius: 10px;">
+                            <i class="fa-solid fa-star text-accent" style="font-size: 0.9rem;"></i>
+                            <span class="fw-bold text-white" style="font-size: 1.1rem;">@p.Puan.ToString("0.0")</span>
+                            <span class="text-white-50 small ms-1">(@p.DegerlendirmeSayisi)</span>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-center text-white-50">Henüz personel eklenmemiş.</p>
+        }
+    </div>
+</div>

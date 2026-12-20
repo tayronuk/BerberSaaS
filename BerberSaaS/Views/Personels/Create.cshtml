@@ -1,0 +1,62 @@
+@model BerberSaaS.Models.Personel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yeni Personel Ekle";
+}
+
+<div class="mb-5">
+    <a href="/Admin/Personeller" class="text-secondary-custom text-decoration-none small">
+        <i class="fa-solid fa-arrow-left me-2"></i> PERSONEL LİSTESİNE DÖN
+    </a>
+    <h2 class="fw-bold mt-3">Yeni Personel Kaydı</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="glass-card">
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                <input type="hidden" asp-for="BerberId" value="1" />
+
+                <div class="mb-4">
+                    <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">AD SOYAD</label>
+                    <input asp-for="AdSoyad" class="form-control py-3" placeholder="Örn: Ahmet Yılmaz"
+                           oninput="this.value = this.value.replace(/[0-9]/g, '')" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">UZMANLIK / UNVAN</label>
+                    <input asp-for="Uzmanlik" class="form-control py-3" placeholder="Örn: Master Barber / Stilist" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">PERSONEL FOTOĞRAFI</label>
+                    <div class="p-4 text-center" style="border: 2px dashed var(--border); border-radius: 15px; background: rgba(255,255,255,0.01);">
+                        <i class="fa-solid fa-cloud-arrow-up fa-2x mb-3 gold-text"></i>
+                        <input type="file" name="Fotograf" class="form-control bg-transparent border-0" accept="image/*" />
+                        <small class="text-secondary-custom d-block mt-2">Kare (1:1) fotoğraflar daha iyi durur.</small>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <button type="submit" class="btn btn-warning w-100 py-3 fw-bold rounded-pill shadow-lg">
+                        <i class="fa-solid fa-user-plus me-2"></i> PERSONELİ KAYDET
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="glass-card text-center h-100 d-flex flex-column justify-content-center">
+            <div class="mb-4">
+                <div class="mx-auto d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; border-radius: 50%; background: #1a1a1a; border: 3px solid var(--accent); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);">
+                    <i class="fa-solid fa-user-tie fa-4x gold-text"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold">Personel Profilini Oluştur</h4>
+            <p class="text-secondary-custom px-4">Personel eklediğinizde müşterileriniz randevu alırken bu personeli ve uzmanlık alanını görebilecektir.</p>
+        </div>
+    </div>
+</div>

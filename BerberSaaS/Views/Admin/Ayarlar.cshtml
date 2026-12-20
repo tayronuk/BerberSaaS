@@ -1,0 +1,246 @@
+@model BerberSaaS.Models.Berber
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Sistem Ayarları";
+}
+
+<div class="mb-5">
+    <h1 class="fw-bold mb-1" style="letter-spacing: -1.5px; font-size: 2.5rem;">Sistem Ayarları</h1>
+    <p class="text-secondary-custom">Dükkan kimliğini, sosyal medya hesaplarını ve kurallarını yönetin.</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success border-0 shadow-sm mb-4" style="background: rgba(45, 224, 91, 0.1); color: #2de05b; border-radius: 15px;"><i class="fa-solid fa-check-circle me-2"></i> @TempData["Success"]</div>
+}
+
+<form asp-action="Ayarlar" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="col-12 mb-5">
+        <div class="glass-card p-4" style="border: 1px solid rgba(255, 255, 255, 0.1);">
+            <h4 class="fw-bold mb-4 text-accent border-bottom pb-2" style="border-color: rgba(255,255,255,0.1) !important;"><i class="fa-solid fa-palette me-2"></i>Marka ve Kurumsal Kimlik Ayarları</h4>
+            <div class="row align-items-center g-4">
+                <div class="col-md-6">
+                    <label class="form-label text-secondary-custom small fw-bold">ANA TEMA RENGİ</label>
+                    <p class="small text-white-50 m-0 mb-2">Sitedeki tüm özel renk alanları ve butonlar bu renge dönüşür.</p>
+                    <input asp-for="TemaRengi" type="color" class="form-control form-control-color border-0 bg-transparent w-100" style="height: 50px;">
+                </div>
+                <div class="col-md-6 border-start" style="border-color: rgba(255,255,255,0.1) !important;">
+                    <label class="form-label text-secondary-custom small fw-bold ms-3">SİSTEM FONTU</label>
+                    <p class="small text-white-50 m-0 mb-2 ms-3">Dükkanınızın kurumsal duruşuna en uygun yazı tipini seçin.</p>
+                    <select asp-for="TemaFontu" class="form-select py-3 ms-3 text-white" style="background-color: #111;">
+                        <option value="'Inter', sans-serif">Inter (Premium & Resmi)</option>
+                        <option value="'Montserrat', sans-serif">Montserrat (Modern & Şık)</option>
+                        <option value="'Poppins', sans-serif">Poppins (Yuvarlak)</option>
+                        <option value="'Playfair Display', serif">Playfair (Klasik)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-5">
+        <div class="glass-card p-4" style="border: 1px solid rgba(255, 255, 255, 0.1);">
+            <h4 class="fw-bold mb-4 text-accent border-bottom pb-2" style="border-color: rgba(255,255,255,0.1) !important;"><i class="fa-solid fa-share-nodes me-2"></i>Sosyal Medya Linkleri</h4>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <label class="form-label text-white small fw-bold"><i class="fa-brands fa-instagram me-1 text-danger"></i> Instagram Linki</label>
+                    <input asp-for="InstagramUrl" class="form-control py-3" placeholder="https://instagram.com/kullaniciadi" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-white small fw-bold"><i class="fa-brands fa-facebook me-1 text-primary"></i> Facebook Linki</label>
+                    <input asp-for="FacebookUrl" class="form-control py-3" placeholder="https://facebook.com/kullaniciadi" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-white small fw-bold"><i class="fa-brands fa-tiktok me-1 text-light"></i> TikTok Linki</label>
+                    <input asp-for="TikTokUrl" class="form-control py-3" placeholder="https://tiktok.com/@@kullaniciadi" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-white small fw-bold"><i class="fa-brands fa-youtube me-1 text-danger"></i> YouTube Linki</label>
+                    <input asp-for="YoutubeUrl" class="form-control py-3" placeholder="https://youtube.com/@@kanaladi" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-5">
+        <div class="glass-card p-4" style="border: 1px solid rgba(255, 255, 255, 0.1);">
+            <h4 class="fw-bold mb-4 text-accent border-bottom pb-2" style="border-color: rgba(255,255,255,0.1) !important;"><i class="fa-solid fa-address-card me-2"></i>Kurumsal Hikaye (Hakkımızda Bölümü)</h4>
+            <div class="mb-4">
+                <label class="form-label text-secondary-custom small fw-bold">HAKKIMIZDA BÖLÜMÜ BAŞLIĞI</label>
+                <input asp-for="HomePageAboutTitle" class="form-control py-3 text-white" placeholder="Örn: Biz Kimiz?" />
+            </div>
+            <div class="mb-0">
+                <label class="form-label text-secondary-custom small fw-bold">HAKKIMIZDA METNİ</label>
+                <textarea asp-for="HomePageAboutText" class="form-control py-3 text-white" rows="6" placeholder="Dükkanınızın hikayesini, kalitenizi ve müşteriye yaklaşımınızı anlatın..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mt-5 mb-4">
+        <h2 class="fw-bold"><i class="fa-solid fa-globe text-accent me-2"></i>Müşteri Vitrini (Ana Sayfa) İçerik Ayarları</h2>
+        <p class="text-secondary-custom">Public ana sayfanızdaki görselleri dilediğiniz gibi güncelleyin.</p>
+    </div>
+
+    <div class="glass-card p-4 mb-5">
+        <div class="mb-5 border-bottom pb-4" style="border-color: rgba(255,255,255,0.1) !important;">
+            <label class="form-label text-secondary-custom small fw-bold">ANA SAYFA ARKAPLAN FOTOĞRAFI YÜKLE</label>
+            <input type="file" asp-for="ArkaplanGorselDosyasi" class="form-control py-3 text-white mb-2" accept="image/*" />
+            @if (!string.IsNullOrEmpty(Model.ArkaplanGorselUrl))
+            {
+                <img src="@Model.ArkaplanGorselUrl" class="img-fluid rounded" style="max-height: 100px; border: 2px solid var(--theme-accent);" />
+            }
+        </div>
+
+        <h4 class="fw-bold mb-4 text-white"><i class="fa-solid fa-images text-accent me-2"></i>Vitrin Galerisi (Ana Sayfa Portfolyo)</h4>
+        <div class="row g-4 mb-3">
+            <div class="col-md-4">
+                <label class="form-label text-secondary-custom small fw-bold">GALERİ FOTOĞRAFI 1</label>
+                <input type="file" asp-for="GaleriDosya1" class="form-control py-3 text-white mb-2" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.GaleriGorsel1Url))
+                {
+                    <img src="@Model.GaleriGorsel1Url" class="img-fluid rounded shadow-sm" style="height: 120px; width: 100%; object-fit: cover;" />
+                }
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-secondary-custom small fw-bold">GALERİ FOTOĞRAFI 2</label>
+                <input type="file" asp-for="GaleriDosya2" class="form-control py-3 text-white mb-2" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.GaleriGorsel2Url))
+                {
+                    <img src="@Model.GaleriGorsel2Url" class="img-fluid rounded shadow-sm" style="height: 120px; width: 100%; object-fit: cover;" />
+                }
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-secondary-custom small fw-bold">GALERİ FOTOĞRAFI 3</label>
+                <input type="file" asp-for="GaleriDosya3" class="form-control py-3 text-white mb-2" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.GaleriGorsel3Url))
+                {
+                    <img src="@Model.GaleriGorsel3Url" class="img-fluid rounded shadow-sm" style="height: 120px; width: 100%; object-fit: cover;" />
+                }
+            </div>
+        </div>
+        <div class="row g-4 mb-5 border-bottom pb-4" style="border-color: rgba(255,255,255,0.1) !important;">
+            <div class="col-md-4">
+                <label class="form-label text-secondary-custom small fw-bold">GALERİ FOTOĞRAFI 4</label>
+                <input type="file" asp-for="GaleriDosya4" class="form-control py-3 text-white mb-2" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.GaleriGorsel4Url))
+                {
+                    <img src="@Model.GaleriGorsel4Url" class="img-fluid rounded shadow-sm" style="height: 120px; width: 100%; object-fit: cover;" />
+                }
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-secondary-custom small fw-bold">GALERİ FOTOĞRAFI 5</label>
+                <input type="file" asp-for="GaleriDosya5" class="form-control py-3 text-white mb-2" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.GaleriGorsel5Url))
+                {
+                    <img src="@Model.GaleriGorsel5Url" class="img-fluid rounded shadow-sm" style="height: 120px; width: 100%; object-fit: cover;" />
+                }
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-secondary-custom small fw-bold">GALERİ FOTOĞRAFI 6</label>
+                <input type="file" asp-for="GaleriDosya6" class="form-control py-3 text-white mb-2" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.GaleriGorsel6Url))
+                {
+                    <img src="@Model.GaleriGorsel6Url" class="img-fluid rounded shadow-sm" style="height: 120px; width: 100%; object-fit: cover;" />
+                }
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4 mt-4">
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold">ANA SAYFA BAŞLIK (BEYAZ YAZI)</label>
+                <input asp-for="HomePageHeroTitle" class="form-control py-3 text-white" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label text-secondary-custom small fw-bold">ANA SAYFA BAŞLIK (TEMA RENGİ YAZI)</label>
+                <input asp-for="HomePageHeroTitleHighlight" class="form-control py-3 text-white" />
+            </div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label text-secondary-custom small fw-bold">ANA SAYFA AÇIKLAMA (HERO SECTION)</label>
+            <textarea asp-for="HomePageHeroDescription" class="form-control py-3 text-white" rows="2"></textarea>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="glass-card h-100">
+                <h4 class="fw-bold mb-4 text-accent border-bottom pb-2" style="border-color: rgba(255,255,255,0.1) !important;"><i class="fa-solid fa-store me-2"></i>Temel Bilgiler</h4>
+                <div class="mb-4">
+                    <label class="form-label text-secondary-custom small fw-bold">DÜKKAN ADI (MARKA)</label>
+                    <input asp-for="BerberAdi" class="form-control py-3 text-white" required />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-secondary-custom small fw-bold">ADRES / KONUM</label>
+                    <textarea asp-for="Adres" class="form-control py-3 text-white" rows="2"></textarea>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary-custom small fw-bold">AÇILIŞ SAATİ</label>
+                        <input asp-for="AcilisSaati" type="time" class="form-control text-white" style="color-scheme: dark;" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary-custom small fw-bold">KAPANIŞ SAATİ</label>
+                        <input asp-for="KapanisSaati" type="time" class="form-control text-white" style="color-scheme: dark;" />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-secondary-custom small fw-bold">KAPALI OLDUĞU GÜN</label>
+                    <select asp-for="KapaliGun" class="form-select py-3 text-white">
+                        <option value="Yok">Her Gün Açık</option>
+                        <option value="Pazartesi">Pazartesi</option>
+                        <option value="Salı">Salı</option>
+                        <option value="Çarşamba">Çarşamba</option>
+                        <option value="Perşembe">Perşembe</option>
+                        <option value="Cuma">Cuma</option>
+                        <option value="Cumartesi">Cumartesi</option>
+                        <option value="Pazar">Pazar</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="glass-card h-100">
+                <h4 class="fw-bold mb-4 text-accent border-bottom pb-2" style="border-color: rgba(255,255,255,0.1) !important;"><i class="fa-solid fa-address-book me-2"></i>İletişim & Harita</h4>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary-custom small fw-bold">İLETİŞİM TELEFONU</label>
+                        <input asp-for="IletisimTelefon" class="form-control py-3 text-white" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary-custom small fw-bold">E-POSTA ADRESİ</label>
+                        <input asp-for="IletisimEposta" class="form-control py-3 text-white" />
+                    </div>
+                    <div class="col-12 mt-2">
+                        <label class="form-label text-secondary-custom small fw-bold text-success"><i class="fa-brands fa-whatsapp me-1"></i>WHATSAPP DESTEK NUMARASI (BUTON İÇİN)</label>
+                        <input asp-for="WhatsappNumarasi" class="form-control py-3 text-white border-success" style="border-color: rgba(37, 211, 102, 0.5) !important;" />
+                    </div>
+                </div>
+                <div class="mb-4 mt-3">
+                    <label class="form-label text-secondary-custom small fw-bold">GOOGLE HARİTALAR KODU (IFRAME)</label>
+                    <textarea asp-for="HaritaKodu" class="form-control py-3 text-white" rows="3" style="font-family: monospace; font-size: 0.85rem;"></textarea>
+                </div>
+
+                <h4 class="fw-bold mt-5 mb-4 text-accent border-bottom pb-2" style="border-color: rgba(255,255,255,0.1) !important;"><i class="fa-solid fa-gift me-2"></i>Sadakat Sistemi</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary-custom small fw-bold">HER İŞLEM KAÇ PUAN?</label>
+                        <input asp-for="PuanKazanimi" class="form-control py-3 text-white" type="number" min="1" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary-custom small fw-bold">BEDAVA KESİM BARAJI</label>
+                        <input asp-for="BedavaKesimPuanBaraji" class="form-control py-3 text-white" type="number" min="1" required />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mt-4 pb-5">
+        <button type="submit" class="btn fw-bold rounded-pill shadow-lg w-100 py-3 text-dark" style="font-size: 1.1rem; letter-spacing: 1px; background-color: var(--theme-accent);">
+            <i class="fa-solid fa-save me-2"></i> TÜM AYARLARI VE İÇERİKLERİ KAYDET
+        </button>
+    </div>
+</form>

@@ -1,0 +1,60 @@
+@model BerberSaaS.Models.Hizmet
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yeni Hizmet Ekle";
+}
+
+<div class="mb-5">
+    <a href="/Admin/Hizmetler" class="text-secondary-custom text-decoration-none small">
+        <i class="fa-solid fa-arrow-left me-2"></i> HİZMET LİSTESİNE DÖN
+    </a>
+    <h2 class="fw-bold mt-3">Yeni Hizmet Tanımla</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <form asp-action="Create">
+                <input type="hidden" asp-for="BerberId" value="1" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                <div class="mb-4">
+                    <label asp-for="HizmetAdi" class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">HİZMET ADI</label>
+                    <input asp-for="HizmetAdi" class="form-control bg-transparent py-3"
+                           style="border-color: var(--border); color: var(--text-primary); border-radius: 12px;"
+                           placeholder="Örn: Modern Saç Kesimi" />
+                    <span asp-validation-for="HizmetAdi" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Fiyat" class="form-label text-secondary-custom small fw-bold" style="letter-spacing: 1px;">ÜCRET (TL)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent" style="border-color: var(--border); color: var(--accent); border-radius: 12px 0 0 12px;">₺</span>
+                        <input asp-for="Fiyat" type="number" class="form-control bg-transparent py-3"
+                               style="border-color: var(--border); color: var(--text-primary); border-radius: 0 12px 12px 0;"
+                               placeholder="0.00" />
+                    </div>
+                    <span asp-validation-for="Fiyat" class="text-danger small"></span>
+                </div>
+
+                <div class="mt-5">
+                    <button type="submit" class="btn btn-warning w-100 py-3 fw-bold rounded-pill"
+                            style="background: var(--accent); color: #000; border: none; letter-spacing: 1px;">
+                        <i class="fa-solid fa-plus me-2"></i> HİZMETİ SİSTEME EKLE
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6 d-none d-md-block">
+        <div class="h-100 d-flex align-items-center justify-content-center p-5 text-center" style="opacity: 0.5;">
+            <div>
+                <i class="fa-solid fa-scissors fa-5x gold-text mb-4"></i>
+                <h4 class="fw-bold">Hizmet Detayları</h4>
+                <p class="text-secondary-custom">Eklediğiniz hizmetler anında ana sayfadaki randevu formunda müşterilerinize sunulacaktır.</p>
+            </div>
+        </div>
+    </div>
+</div>

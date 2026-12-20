@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37012.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BerberSaaS", "BerberSaaS\BerberSaaS.csproj", "{3DF7D381-1E25-4C3B-9FBA-15115A6CFC08}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3DF7D381-1E25-4C3B-9FBA-15115A6CFC08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DF7D381-1E25-4C3B-9FBA-15115A6CFC08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DF7D381-1E25-4C3B-9FBA-15115A6CFC08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DF7D381-1E25-4C3B-9FBA-15115A6CFC08}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6A5418AF-FDBF-4B95-A7B7-569CE16F95F3}
+	EndGlobalSection
+EndGlobal

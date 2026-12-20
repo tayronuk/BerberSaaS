@@ -1,0 +1,68 @@
+@model IEnumerable<BerberSaaS.Models.Personel>
+
+@{
+    ViewData["Title"] = "Personel Yönetimi";
+}
+
+<div class="container-fluid py-4">
+    <div class="card bg-dark text-white border-0 shadow-lg" style="border-radius: 15px; background: rgba(11, 19, 43, 0.6) !important; backdrop-filter: blur(10px);">
+        <div class="card-header border-0 bg-transparent py-4 px-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1 fw-bold text-white">Ekip Kadrosu</h2>
+                    <p class="text-info mb-0 small">Sistemde kayıtlı berber personelleri ve uzmanlık alanları.</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary px-4 py-2" style="background: linear-gradient(90deg, #1181c9, #38b6ff); border: none; border-radius: 10px; font-weight: 600;">
+                    <i class="fa-solid fa-user-plus me-2"></i> Yeni Personel Tanımla
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0" style="background: transparent !important;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(56, 182, 255, 0.2);">
+                            <th class="ps-4 py-3">Ad Soyad</th>
+                            <th class="py-3">Çalıştığı Şube</th>
+                            <th class="py-3">Uzmanlık</th>
+                            <th class="text-end pe-4 py-3">Yönetim</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s;">
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center py-2">
+                                        <div class="avatar me-3" style="width: 35px; height: 35px; background: rgba(56, 182, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38b6ff;">
+                                            <i class="fa-solid fa-user-tie"></i>
+                                        </div>
+                                        <span class="fw-bold text-white">@Html.DisplayFor(modelItem => item.AdSoyad)</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-info">@Html.DisplayFor(modelItem => item.Berber.BerberAdi)</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2">
+                                        @Html.DisplayFor(modelItem => item.Uzmanlik)
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info border-0 me-1">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger border-0">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@model BerberSaaS.Models.Hizmet
+@{
+    Layout = "_AdminLayout"; ViewData["Title"] = "Hizmet Düzenle";
+}
+
+<div class="mb-4">
+    <a href="/Admin/Hizmetler" class="text-secondary-custom text-decoration-none small"><i class="fa-solid fa-arrow-left me-2"></i> LİSTEYE DÖN</a>
+    <h2 class="fw-bold mt-3">Hizmet Düzenle</h2>
+</div>
+
+<div class="glass-card col-md-6">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="BerberId" />
+
+        <div class="mb-4">
+            <label class="form-label text-secondary-custom small fw-bold">HİZMET ADI</label>
+            <input asp-for="HizmetAdi" class="form-control py-2" required />
+        </div>
+        <div class="mb-4">
+            <label class="form-label text-secondary-custom small fw-bold">ÜCRET (TL)</label>
+            <input asp-for="Fiyat" class="form-control py-2" required />
+        </div>
+        <button type="submit" class="btn btn-warning w-100 fw-bold py-3 rounded-pill">DEĞİŞİKLİKLERİ KAYDET</button>
+    </form>
+</div>
