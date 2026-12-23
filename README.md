@@ -1,5 +1,7 @@
 # Barbershop Booking System (BerberSaaS)
 
+[Türkçe](README.tr.md)
+
 A booking site and admin panel for a barbershop, written in C# with ASP.NET Core MVC. Customers pick a service, a barber and a free hour. The shop approves the booking and gives loyalty points when the job is done.
 
 The interface is in Turkish.
