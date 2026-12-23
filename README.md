@@ -1,4 +1,4 @@
-# BerberSaaS
+# Barbershop Booking System (BerberSaaS)
 
 A booking site and admin panel for a barbershop, written in C# with ASP.NET Core MVC. Customers pick a service, a barber and a free hour. The shop approves the booking and gives loyalty points when the job is done.
 
@@ -22,8 +22,8 @@ The interface is in Turkish.
 You need Windows, the .NET 8 SDK (or newer) and SQL Server LocalDB, which comes with Visual Studio.
 
 ```bash
-git clone https://github.com/tayronuk/BerberSaaS.git
-cd BerberSaaS/BerberSaaS
+git clone https://github.com/tayronuk/barbershop-booking-system.git
+cd barbershop-booking-system/BerberSaaS
 dotnet run --launch-profile http
 ```
 
